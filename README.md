@@ -1,4 +1,5 @@
 # legacy
+
 Mue for the older web
 
 A server-rendered Mue page for browsers from IE11 back to the Windows 98 era. Set it as the browser's homepage.
@@ -12,11 +13,14 @@ It is a Cloudflare Worker, as Mue's CDN only has WebP and AVIF, which are conver
 If the API is unavailable, the page uses the bundled photos and quotes.
 
 ## Development
+
 ```
 bun install
 bun run dev
 ```
+
 Local image conversion ignores `brightness`, so photos look brighter than when deployed.
 
 ## Deploying
+
 Run `bun run deploy`. The hostname must be reachable over plain HTTP: turn off "Always Use HTTPS" for it, or older browsers cannot connect.
