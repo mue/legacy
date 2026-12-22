@@ -40,3 +40,19 @@ input, select, textarea { font-size: 14px; }
 
 .settings { background-color: #14171c; }
 .settings td { font-size: 14px; text-shadow: none; }
+
+.icon, .field, .toggle { vertical-align: middle; }
+/* The border doubles as padding, which IE4-5 ignore on images. */
+.icon { background-color: #2f3542; border: 8px solid #2f3542; }
+.field { background-color: #2f3542; color: #ffffff; border: 1px solid #57606f; padding: 6px; }
+.button { background-color: #57606f; color: #ffffff; border: 1px solid #57606f; padding: 6px 18px; cursor: hand; cursor: pointer; }
+.settings .field { background-color: #14171c; }
+
+/* IE9 and later */
+@media screen and (min-width: 1px) {
+  .icon { background: rgba(47, 53, 66, 0.7); border: 0; padding: 9px; border-radius: 12px; }
+  a:hover .icon, input.icon:hover { background: #57606f; }
+  .field { background: rgba(47, 53, 66, 0.7); border-radius: 12px; padding: 9px 12px; }
+  .button { border-radius: 12px; padding: 9px 20px; }
+  .panel { border-radius: 12px; }
+}

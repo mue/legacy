@@ -75,8 +75,8 @@ const MAX_COOKIE = 3900;
 const DOCTYPE =
   '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">';
 
-const SEARCH = `<form action="http://www.bing.com/search" method="get">
-<input type="text" name="q" size="20"> <input type="submit" value="Search">
+const search = (button) => `<form action="http://www.bing.com/search" method="get">
+<input type="text" name="q" size="20" class="field"> ${button}
 </form>
 `;
 
@@ -251,11 +251,15 @@ const inOrder = ({ order }, widgets) =>
     .map((name) => widgets[name])
     .filter(Boolean);
 
-const navLinks = ({ notes, todo }) =>
+const iconLink = (path, icon, label) =>
+  `<a href="${path}"><img src="/icon-${icon}.gif" width="20" height="20" border="0" align="middle" alt="${label}" title="${label}" class="icon"></a>`;
+
+const navLinks = ({ notes, todo }, path) =>
   [
-    notes === '1' && '<a href="/notes">Notes</a>',
-    todo === '1' && '<a href="/todo">To-do</a>',
-    '<a href="/settings">Settings</a>',
+    iconLink(path, 'refresh', 'Refresh'),
+    notes === '1' && iconLink('/notes', 'notes', 'Notes'),
+    todo === '1' && iconLink('/todo', 'todo', 'To-do'),
+    iconLink('/settings', 'settings', 'Settings'),
   ]
     .filter(Boolean)
     .join(' &#160; ');
@@ -312,9 +316,9 @@ var bg = "${photo ? photo.url(1024) : ''}", h12 = ${settings.clock === '12' ? 1 
 <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="10">
 <tr>
 <td align="left" valign="top" height="24">
-${settings.search === '1' ? SEARCH : '&#160;\n'}</td>
+${settings.search === '1' ? search('<input type="image" src="/icon-search.gif" alt="Search" align="middle" class="icon">') : '&#160;\n'}</td>
 <td align="right" valign="top" height="24" class="small">
-<a href="/">Refresh</a> &nbsp; ${navLinks(settings)} &nbsp; <a href="/lite">Lite</a>
+${navLinks(settings, '/')} &nbsp; <a href="/lite" class="toggle">Lite</a>
 </td>
 </tr>
 <tr>
@@ -365,9 +369,9 @@ async function litePage(request) {
 <table width="100%" height="100%" border="0" cellspacing="0" cellpadding="0">
 <tr>
 <td align="left" valign="top">
-${settings.search === '1' ? SEARCH : '&#160;\n'}</td>
+${settings.search === '1' ? search('<input type="submit" value="Search">') : '&#160;\n'}</td>
 <td align="right" valign="top">
-<a href="/lite">Refresh</a> &#160; ${navLinks(settings)} &#160; <a href="/">Full</a>
+${navLinks(settings, '/lite')} &#160; <a href="/">Full</a>
 </td>
 </tr>
 <tr>
@@ -413,7 +417,7 @@ const formPage = (title, path, message, sections, headers) =>
 <a href="/">Full page</a> &#160; <a href="/lite">Lite page</a>${message ? `<br><br>\n<b>${message}</b>` : ''}
 </td></tr>
 ${sections}
-<tr><td><input type="submit" value="Save"></td></tr>
+<tr><td><input type="submit" value="Save" class="button"></td></tr>
 </table>
 </center>
 </form>
@@ -429,9 +433,9 @@ function settingsPage(settings, message = '', headers) {
   const checkbox = (name, label, value = '1', checked = settings[name] === '1') =>
     `<input type="checkbox" name="${name}" value="${value}"${checked ? ' checked' : ''}> ${label} &#160;`;
   const text = (name, max) =>
-    `<input type="text" name="${name}" size="30" maxlength="${max}" value="${esc(settings[name])}">`;
+    `<input type="text" name="${name}" size="30" maxlength="${max}" class="field" value="${esc(settings[name])}">`;
   const select = (name, options) =>
-    `<select name="${name}">\n${options
+    `<select name="${name}" class="field">\n${options
       .map(
         ([value, label]) =>
           `<option value="${value}"${settings[name] === value ? ' selected' : ''}>${label}</option>`,
@@ -445,7 +449,7 @@ function settingsPage(settings, message = '', headers) {
     'Settings',
     '/settings',
     message,
-    `${section('Greeting', checkbox('greeting', 'Show greeting'), `Your name:<br>\n${text('name', 50)}`, `Special days, one per line, as day/month then the greeting:<br>\n<textarea name="events" rows="4" cols="44">${esc(settings.events)}</textarea>`)}
+    `${section('Greeting', checkbox('greeting', 'Show greeting'), `Your name:<br>\n${text('name', 50)}`, `Special days, one per line, as day/month then the greeting:<br>\n<textarea name="events" rows="4" cols="44" class="field">${esc(settings.events)}</textarea>`)}
 ${section(
   'Clock',
   checkbox('time', 'Show clock'),
@@ -469,7 +473,7 @@ ${section('Quote and message', checkbox('quote', 'Show quote'), `Your own messag
 ${section(
   'Search and quick links',
   checkbox('search', 'Show search'),
-  `Quick links, one per line, like this: Wiby http://wiby.me/<br>\n<textarea name="links" rows="5" cols="44">${esc(settings.links)}</textarea>`,
+  `Quick links, one per line, like this: Wiby http://wiby.me/<br>\n<textarea name="links" rows="5" cols="44" class="field">${esc(settings.links)}</textarea>`,
 )}
 ${section(
   'Weather',
@@ -484,7 +488,7 @@ ${section(
       const options = order.map(
         (_, n) => `<option value="${n}"${order[n] === key ? ' selected' : ''}>${n + 1}</option>`,
       );
-      return `<select name="order_${key}">${options.join('')}</select> ${label}`;
+      return `<select name="order_${key}" class="field">${options.join('')}</select> ${label}`;
     })
     .join('<br>\n'),
 )}
@@ -520,7 +524,10 @@ const notesPage = (notes, message, headers) =>
     'Notes',
     '/notes',
     message,
-    section('Your notes', `<textarea name="notes" rows="14" cols="54">${esc(notes)}</textarea>`),
+    section(
+      'Your notes',
+      `<textarea name="notes" rows="14" cols="54" class="field">${esc(notes)}</textarea>`,
+    ),
     headers,
   );
 
@@ -551,7 +558,7 @@ function todoPage(items, message, headers) {
     section(
       'Your tasks',
       ...rows,
-      'Add a task:<br>\n<input type="text" name="task" size="40" maxlength="200">',
+      'Add a task:<br>\n<input type="text" name="task" size="40" maxlength="200" class="field">',
     ),
     headers,
   );
