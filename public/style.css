@@ -41,7 +41,7 @@ input, select, textarea { font-size: 14px; }
 .settings { background-color: #14171c; }
 .settings td { font-size: 14px; text-shadow: none; }
 
-.icon, .field, .toggle { vertical-align: middle; }
+.icon, .field { vertical-align: middle; }
 /* The border doubles as padding, which IE4-5 ignore on images. */
 .icon { background-color: #2f3542; border: 8px solid #2f3542; }
 .field { background-color: #2f3542; color: #ffffff; border: 1px solid #57606f; padding: 6px; }

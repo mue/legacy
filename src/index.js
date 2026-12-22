@@ -318,7 +318,7 @@ var bg = "${photo ? photo.url(1024) : ''}", h12 = ${settings.clock === '12' ? 1 
 <td align="left" valign="top" height="24">
 ${settings.search === '1' ? search('<input type="image" src="/icon-search.gif" alt="Search" align="middle" class="icon">') : '&#160;\n'}</td>
 <td align="right" valign="top" height="24" class="small">
-${navLinks(settings, '/')} &nbsp; <a href="/lite" class="toggle">Lite</a>
+${navLinks(settings, '/')}
 </td>
 </tr>
 <tr>
