@@ -1,0 +1,13 @@
+account_id = "950e96e5beb222c4eeb9962512a6d6fc"
+name = "legacy"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "legacy.muetab.com", custom_domain = true }]
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+
+[images]
+binding = "IMAGES"

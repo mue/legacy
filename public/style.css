@@ -1,0 +1,42 @@
+/* Linked with media="all", which Netscape 4 ignores, so it gets plain HTML instead. */
+/* IE4-8 use the EOT. They cannot parse local(), so they skip the second src. */
+@font-face {
+  font-family: "Lexend Deca";
+  font-weight: normal;
+  src: url(lexend-400.eot);
+  src: local("-"), url(lexend-400.woff) format("woff");
+}
+@font-face {
+  font-family: "Lexend Deca";
+  font-weight: bold;
+  src: url(lexend-700.eot);
+  src: local("-"), url(lexend-700.woff) format("woff");
+}
+
+html, body { height: 100%; margin: 0; padding: 0; }
+body { background-color: #000000; color: #ffffff; }
+body, td, input, select, textarea { font-family: "Lexend Deca", Verdana, Arial, sans-serif; }
+form { margin: 0; }
+a { color: #ffffff; }
+
+/* IE4-8 only: mue.js adds this image, as they cannot scale a CSS background */
+#bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; }
+#page { position: relative; width: 100%; height: 100%; z-index: 1; }
+
+td { color: #ffffff; text-shadow: 0 0 10px #000000; }
+input, select, textarea { font-size: 14px; }
+.small { font-size: 13px; }
+
+/* Mue's proportions. mue.js scales the base size to the window, as Mue does with vmin. */
+#center { font-size: 18px; }
+.greeting { font-size: 1.6em; font-weight: bold; }
+.clock { font-size: 4em; font-weight: bold; line-height: 1.2; margin: 0.2em 0; }
+.clock font { font-size: 100%; }
+.links { font-size: 0.8em; margin-bottom: 1em; }
+.quote { font-size: 0.8em; font-weight: bold; width: 75%; margin: 0 auto 0.5em auto; }
+.author { font-size: 0.65em; }
+.date { font-size: 1em; font-weight: bold; margin-top: 0.8em; }
+.message { font-size: 1em; font-weight: bold; margin-top: 0.8em; }
+
+.settings { background-color: #14171c; }
+.settings td { font-size: 14px; text-shadow: none; }
