@@ -1,6 +1,12 @@
-# legacy
+<h1 align="center">Mue Legacy</h1>
 
-Mue for the older web
+<p align="center">Mue for the older web.</p>
+
+<p align="center">
+  <a href="https://legacy.muetab.com">Open it</a> ·
+  <a href="https://muetab.com">Website</a> ·
+  <a href="https://discord.gg/zv8C9F8">Discord</a>
+</p>
 
 A server-rendered Mue page for browsers from IE11 back to the Windows 98 era. Set it as the browser's homepage.
 
@@ -24,3 +30,11 @@ Local image conversion ignores `brightness`, so photos look brighter than when d
 ## Deploying
 
 Run `bun run deploy`. The hostname must be reachable over plain HTTP: turn off "Always Use HTTPS" for it, or older browsers cannot connect.
+
+## Contributing
+
+Read the [contributing guidelines](https://github.com/mue/.github/blob/main/CONTRIBUTING.md) and [Code of Conduct](https://github.com/mue/.github/blob/main/CODE_OF_CONDUCT.md). For help, join us on [Discord](https://discord.gg/zv8C9F8).
+
+## License
+
+[MIT](LICENSE)
