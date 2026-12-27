@@ -1,46 +1,45 @@
-![Mue for the older web. A Mue page in an old Windows window](.github/banner.webp)
+![Mue banner](.github/banner.webp)
 
 <h1 align="center">Mue Legacy</h1>
 
-<p align="center">Mue for the older web, from IE11 back to the Windows 98 era.</p>
+<p align="center">Modern new tab page for older computers</p>
 
 <p align="center">
-  <a href="https://legacy.muetab.com">Open it</a> ·
+  <a href="https://legacy.muetab.com">Hosted Instance</a> ·
   <a href="https://muetab.com">Website</a> ·
   <a href="https://discord.gg/zv8C9F8">Discord</a>
 </p>
 
-Old browsers can't run the [Mue](https://github.com/mue/mue) extension or open most of today's web. This is a Mue page made on the server for them, so an old computer can have a nice start page too.
+[Mue](https://github.com/mue/mue) is only supported by modern browsers, so this project was started to allow for the experience to be available for more users. This tab page is supported on operating systems such as Windows 98, and generally runs on any browser that can load images.
 
 ## Usage
 
 Set [legacy.muetab.com](http://legacy.muetab.com) as the browser's homepage.
 
-- `/` is the full page. JavaScript only keeps the clock ticking and scales the background in IE4-8.
-- `/lite` has the same layout and photo using only plain HTML, for browsers without CSS or JavaScript.
-- `/settings` saves everything in one cookie, so it is limited to about 4 KB.
-- `/notes` and `/todo` each have their own cookie with the same limit.
+- `/` is the full experience. JavaScript is required for background scaling and realtime clock updates.
+- `/lite` uses only plain HTML, for browsers without JavaScript or CSS support.
+- `/settings` allows you to customise the page.
 
 ## How it works
 
-It is a Cloudflare Worker, as Mue's CDN only has WebP and AVIF, which are converted to JPEG here. If the API is unavailable, the page uses the bundled photos and quotes.
+A Cloudflare worker serves the page to the browser to offload processing.
 
 ## Development
 
-You need [Bun](https://bun.sh).
+Requirements: [Bun](https://bun.sh)
 
 ```bash
 bun install
 bun run dev      # local server
-bun run lint     # oxlint
-bun run format   # oxfmt
+bun run lint
+bun run format
 ```
 
 Local image conversion ignores `brightness`, so photos look brighter than when deployed.
 
 ## Deploying
 
-Run `bun run deploy`. The hostname must be reachable over plain HTTP: turn off "Always Use HTTPS" for it, or older browsers cannot connect.
+Run `bun run deploy`. The site must be available over HTTP for it to be loadable by older browsers.
 
 ## Help and contributing
 
@@ -50,4 +49,4 @@ Pull requests are welcome. Read the [contributing guidelines](https://github.com
 
 ## License
 
-[MIT](LICENSE) © The Mue Authors
+[MIT](LICENSE)
